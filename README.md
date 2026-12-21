@@ -1,3 +1,9 @@
+# GrimGate by Lordgrim Labs
+
+Authorized pentesting harness — Lordgrim Labs edition of ARTEX (forked from failsafe-security/artex, AGPL-3.0, attribution retained). See [docs/grimgate.md](docs/grimgate.md) for scope, Morality gate, anti-trap, footprint and licences.
+
+---
+
 > [!NOTE]
 > **`v0.3.32-failsafe.3` is live:** built from audited upstream `v0.3.32` source with a full English console, Burp-style Repeater, HAR 1.2 traffic import/export, deterministic `ingest_scan_output` (`nmap`/`nuclei`/`httpx`/`ffuf`), launch scope & engagement credentials (`list_credentials`), `nuclei-scan` skill, multi-model worker pools, optional `/mcp` server, opt-in HTTP OAST callback fabric (`oast_token` / `oast_poll`), and `diff_identity` authorization comparison.
 
