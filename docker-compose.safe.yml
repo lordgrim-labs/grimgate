@@ -1,4 +1,4 @@
-name: failsafe-artex
+name: grimgate
 
 services:
   postgres:
@@ -14,7 +14,8 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
-    restart: unless-stopped
+    restart: "no"
+    mem_limit: 512m
     security_opt:
       - no-new-privileges:true
 
@@ -22,7 +23,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.safe
-    image: failsafe-security/artex:v0.3.32-safe
+    image: lordgrim-labs/grimgate:local
     depends_on:
       postgres:
         condition: service_healthy
@@ -39,9 +40,9 @@ services:
     # extractor, a browser, a fuzzer) cannot exhaust the host. memswap_limit
     # equals mem_limit, which keeps the container off host swap. Adjust with
     # ARTEX_MEMORY_LIMIT / ARTEX_PIDS_LIMIT in .env.safe.
-    mem_limit: ${ARTEX_MEMORY_LIMIT:-4g}
-    memswap_limit: ${ARTEX_MEMORY_LIMIT:-4g}
-    pids_limit: ${ARTEX_PIDS_LIMIT:-1024}
+    mem_limit: ${ARTEX_MEMORY_LIMIT:-2.5g}
+    memswap_limit: ${ARTEX_MEMORY_LIMIT:-2.5g}
+    pids_limit: ${ARTEX_PIDS_LIMIT:-512}
     ports:
       # Console and API. Localhost only by default.
       - "127.0.0.1:8787:8787"
@@ -55,14 +56,14 @@ services:
       - artex_key:/app/keys
       # Optional: review and mount local skills read-only.
       # - ./skills:/app/skills:ro
-    restart: unless-stopped
+    restart: "no"
     stop_grace_period: 30s
     security_opt:
       - no-new-privileges:true
     # Chromium needs more than Docker's default 64 MB /dev/shm.
-    shm_size: "1gb"
+    shm_size: "256m"
     tmpfs:
-      - /tmp:size=1g,mode=1777
+      - /tmp:size=512m,mode=1777
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8787/api/health || exit 1"]
       interval: 30s
